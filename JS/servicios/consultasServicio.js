@@ -11,6 +11,9 @@ const LARGO_LLAVE = 8; // caracteres que tiene una llave
 const PESO = { min: 0.5, max: 400 };
 const ALTURA = { min: 30, max: 250 };
 
+// Colores del semaforo de triage
+const NIVELES_SEMAFORO = ['V', 'A', 'R']; // colores verde, amarillo, rojo
+
 // Errores ya armados con la misma forma que usa el resto de la página
 const sinSesion = () => ({ success: false, codigo: 'SIN_SESION', message: 'Inicia sesión como médico para continuar.' });
 const datoInvalido = (campo, message) => ({ success: false, codigo: 'DATO_INVALIDO', campo, message });
@@ -43,6 +46,7 @@ function consultaDeApi(c, propia, nombreMedico) {
         },
         detalle: {
             enfermedad: c.enfermedad ? { id: c.enfermedad.id, nombre: c.enfermedad.nombre } : null,
+            semaforo: NIVELES_SEMAFORO.includes(c.semaforo) ? c.semaforo : null,   // null = consulta anterior al semáforo
             edad: c.edad,
             peso: c.peso,
             altura: c.altura == null ? null : Math.round(c.altura * 100), // el servidor guarda metros; la página usa cm
@@ -135,12 +139,17 @@ export async function crearConsulta(consulta) {
         return datoInvalido('enfermedad', 'Elige la enfermedad del diagnóstico: cada consulta debe tener uno.');
     }
 
+    if (!NIVELES_SEMAFORO.includes(consulta.semaforo)) {
+    return datoInvalido('semaforo', 'Elige el nivel del semáforo de la consulta.');
+    }
+
     // manda la consulta al servidor con los nombres que él usa
     const resp = await pedir('/consultas', {
         metodo: 'POST',
         datosUser: {
             paciente_id: Number(consulta.pacienteId),
             enfermedad_id: Number(consulta.enfermedadId),
+            semaforo: consulta.semaforo,
             peso: peso === null ? null : Number(peso.toFixed(2)),
             altura: altura === null ? null : Number((altura / 100).toFixed(2)), // la página usa cm; el servidor, metros
             notas: String(consulta.notas ?? '').trim() || null // notas vacías se mandan como null

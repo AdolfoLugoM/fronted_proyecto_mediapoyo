@@ -322,3 +322,72 @@ HISTORIAL DE CONSULTAS (#vista-historial) y acciones de la tabla de resultados
     white-space: pre-wrap;
 }
 
+/* ===== SEMÁFORO DE TRIAGE ===== */
+.semaforo {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    vertical-align: middle;
+}
+
+.semaforo--rojo     { background-color: #ef4444;}
+.semaforo--amarillo { background-color: #fbbf24;}
+.semaforo--verde    { background-color: #34d399;}
+.semaforo--sin      { background-color: transparent; border-style: dashed; border-color: var(--color-placeholder); }
+
+:root[data-tema="claro"] .semaforo { border-color: rgba(0, 0, 0, 0.25); }
+
+.consulta-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ===== SELECTOR EN EL FORMULARIO DE CONSULTA ===== */
+.grupo-triage {
+    margin: 16px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.grupo-triage legend {
+    padding: 0;
+    font-size: 0.85rem;
+    color: var(--color-placeholder);
+}
+
+.opciones-triage {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+/* .tarjeta-formulario fuerza width:100% a los inputs y display:block a los labels: se corrige aquí */
+.tarjeta-formulario .opcion-triage {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 8px 14px;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: var(--color-texto);
+    cursor: pointer;
+}
+
+.tarjeta-formulario .opcion-triage input {
+    width: auto;
+    margin: 0;
+    accent-color: var(--color-acento);
+}
+
+.opcion-triage:has(input:checked) {
+    border-color: var(--color-acento);
+    background-color: rgba(56, 189, 248, 0.12);
+}

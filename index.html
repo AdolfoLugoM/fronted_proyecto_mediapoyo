@@ -85,7 +85,7 @@
                     <strong id="perfil-nombre">Sin sesión</strong>
                 </span>
             </button>
-
+            
             <button type="button" class="btn-cerrar-sesion" id="btn-logout" title="Cerrar sesión">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -214,7 +214,7 @@
         <!-- Vista: Nuevo paciente -->
         <section id="vista-nuevo-paciente" class="vista">
             <h1>Nuevo Paciente</h1>
-
+            
             <form id="formulario-paciente" class="tarjeta-formulario" novalidate>
                 <h2>Datos paciente</h2>
                 
@@ -369,6 +369,25 @@
                     
                     <p class="contador-sintomas" id="consulta-estado-enfermedad" aria-live="polite">Elige la enfermedad del diagnóstico</p>
                 </div>
+                
+                <!-- Semaforo de Triage -->
+                <fieldset class="grupo-triage">
+                    <legend>Semáforo de urgencia</legend>
+                    <div class="opciones-triage">
+                        <label class="opcion-triage">
+                            <input type="radio" name="semaforo" value="R" required>
+                            <span class="semaforo semaforo--rojo"></span> Rojo · Inmediato
+                        </label>
+                        <label class="opcion-triage">
+                            <input type="radio" name="semaforo" value="A">
+                            <span class="semaforo semaforo--amarillo"></span> Amarillo · Urgente
+                        </label>
+                        <label class="opcion-triage">
+                            <input type="radio" name="semaforo" value="V">
+                            <span class="semaforo semaforo--verde"></span> Verde · No urgente
+                        </label>
+                    </div>
+                </fieldset>
                 
                 <!-- Notas -->
                 <div class="campo">

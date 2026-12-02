@@ -12,6 +12,7 @@ import { obtenerHistorial, desbloquearConsulta } from '../servicios/consultasSer
 import { abrirConsulta } from './consulta.js';
 import { mostrarAviso } from './avisos.js';
 import { calcularEdad, formatearFecha } from '../utilidades.js';
+import { crearSemaforo } from '../triage.js';
 
 const nombrePaciente = document.getElementById('historial-nombre');
 const detallePaciente = document.getElementById('historial-detalle');
@@ -104,7 +105,10 @@ function crearTarjeta(consulta) {
     const tarjeta = crear('article', 'consulta-historial');
     if (!consulta.propia) tarjeta.classList.add('consulta-historial--externa');   // de otro médico, desbloqueada
 
-    const cabecera = crear('div', 'consulta-cabecera');
+    const titulo = crear('div', 'consulta-titulo');
+    titulo.append(crearSemaforo(consulta.detalle.semaforo), datos);
+    cabecera.appendChild(titulo);
+
     const datos = crear('div');
 
     const fecha = crear('time', 'consulta-fecha', formatearFecha(consulta.fecha));

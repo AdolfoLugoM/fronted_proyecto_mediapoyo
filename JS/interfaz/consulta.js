@@ -632,6 +632,7 @@ formulario?.addEventListener('submit', async (evento) => {
             enfermedadId: enfermedadElegida ? enfermedadElegida.id : null,
             peso: datos.peso === '' ? null : Number(datos.peso),
             altura: datos.altura === '' ? null : Number(datos.altura),
+            semaforo: datos.semaforo,
             notas: datos.notas
         });
 

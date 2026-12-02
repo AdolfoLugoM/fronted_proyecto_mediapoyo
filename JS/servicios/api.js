@@ -83,6 +83,7 @@ const CAMPOS = {
     enfermedad_id: 'enfermedad', 
     paciente_id: 'paciente',
     curp: 'curp', 
+    semaforo: 'semaforo',
     fecha_nacimiento: 'nacimiento', 
     numero_telefonico: 'telefono'
 };
@@ -100,6 +101,7 @@ const ETIQUETAS = {
     sexo: 'Sexo', 
     tipo_de_sangre: 'Tipo de sangre', 
     notas: 'Notas', 
+    semaforo: 'Semáforo',
     ciudad: 'Ciudad', 
     efirma: 'e.firma',
     nombre_de_usuario: 'Usuario', 
