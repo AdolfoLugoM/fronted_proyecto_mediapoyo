@@ -105,9 +105,7 @@ function crearTarjeta(consulta) {
     const tarjeta = crear('article', 'consulta-historial');
     if (!consulta.propia) tarjeta.classList.add('consulta-historial--externa');   // de otro médico, desbloqueada
 
-    const titulo = crear('div', 'consulta-titulo');
-    titulo.append(crearSemaforo(consulta.detalle.semaforo), datos);
-    cabecera.appendChild(titulo);
+    const cabecera = crear('div', 'consulta-cabecera');
 
     const datos = crear('div');
 
@@ -115,7 +113,11 @@ function crearTarjeta(consulta) {
     fecha.dateTime = consulta.fecha;
 
     datos.append(fecha, crear('span', 'consulta-medico', `Atendió: ${consulta.medico.nombre}`));
-    cabecera.appendChild(datos);
+
+    // Semáforo de triage junto a la fecha y el médico
+    const titulo = crear('div', 'consulta-titulo');
+    titulo.append(crearSemaforo(consulta.detalle.semaforo), datos);
+    cabecera.appendChild(titulo);
 
     // La llave solo aparece en las propias, para volver a dársela al paciente si la perdió
     const textoFolio = consulta.llave
